@@ -1,0 +1,154 @@
+{
+ "_period": "July - September 2026 (SAMPLE)",
+ "data": [
+  {
+   "Category": "Sectoral/Thematic",
+   "schemes": [
+    {
+     "Scheme_Name": "Alpha Banking & Financial Services Fund - Regular Plan - Growth",
+     "AAUM": 338963.17
+    },
+    {
+     "Scheme_Name": "Alpha Banking & Financial Services Fund - Direct Plan - Growth",
+     "AAUM": 45303.23
+    },
+    {
+     "Scheme_Name": "Alpha Technology Fund - Regular Plan - Growth",
+     "AAUM": 69358.53
+    },
+    {
+     "Scheme_Name": "Alpha Technology Fund - Direct Plan - Growth",
+     "AAUM": 251131.74
+    },
+    {
+     "Scheme_Name": "Alpha India Consumption Fund - Regular Plan - Growth",
+     "AAUM": 55397.31
+    },
+    {
+     "Scheme_Name": "Alpha India Consumption Fund - Direct Plan - Growth",
+     "AAUM": 78533.65
+    },
+    {
+     "Scheme_Name": "Alpha Special Situations Fund - Regular Plan - Growth",
+     "AAUM": 466440.74
+    },
+    {
+     "Scheme_Name": "Alpha Special Situations Fund - Direct Plan - Growth",
+     "AAUM": 275069.82
+    },
+    {
+     "Scheme_Name": "Beta Banking and PSU Equity Fund - Regular Plan - Growth",
+     "AAUM": 149688.3
+    },
+    {
+     "Scheme_Name": "Beta Banking and PSU Equity Fund - Direct Plan - Growth",
+     "AAUM": 82779.96
+    },
+    {
+     "Scheme_Name": "Beta Infrastructure Fund - Regular Plan - Growth",
+     "AAUM": 222025.32
+    },
+    {
+     "Scheme_Name": "Beta Infrastructure Fund - Direct Plan - Growth",
+     "AAUM": 237534.46
+    },
+    {
+     "Scheme_Name": "Beta ESG Integration Strategy Fund - Regular Plan - Growth",
+     "AAUM": 529084.94
+    },
+    {
+     "Scheme_Name": "Beta ESG Integration Strategy Fund - Direct Plan - Growth",
+     "AAUM": 172786.74
+    },
+    {
+     "Scheme_Name": "Gamma Pharma & Healthcare Fund - Regular Plan - Growth",
+     "AAUM": 18888.11
+    },
+    {
+     "Scheme_Name": "Gamma Pharma & Healthcare Fund - Direct Plan - Growth",
+     "AAUM": 304315.44
+    },
+    {
+     "Scheme_Name": "Gamma Power & Infra Fund - Regular Plan - Growth",
+     "AAUM": 305032.56
+    },
+    {
+     "Scheme_Name": "Gamma Power & Infra Fund - Direct Plan - Growth",
+     "AAUM": 22787.92
+    },
+    {
+     "Scheme_Name": "Gamma Business Cycle Fund - Regular Plan - Growth",
+     "AAUM": 384379.27
+    },
+    {
+     "Scheme_Name": "Gamma Business Cycle Fund - Direct Plan - Growth",
+     "AAUM": 207848.71
+    },
+    {
+     "Scheme_Name": "Delta Digital India Fund - Regular Plan - Growth",
+     "AAUM": 155430.48
+    },
+    {
+     "Scheme_Name": "Delta Digital India Fund - Direct Plan - Growth",
+     "AAUM": 36789.13
+    },
+    {
+     "Scheme_Name": "Delta PSU Equity Fund - Regular Plan - Growth",
+     "AAUM": 131558.55
+    },
+    {
+     "Scheme_Name": "Delta PSU Equity Fund - Direct Plan - Growth",
+     "AAUM": 224167.79
+    },
+    {
+     "Scheme_Name": "Delta Innovation Fund - Regular Plan - Growth",
+     "AAUM": 157224.51
+    },
+    {
+     "Scheme_Name": "Delta Innovation Fund - Direct Plan - Growth",
+     "AAUM": 142634.99
+    },
+    {
+     "Scheme_Name": "Epsilon Manufacturing Fund - Regular Plan - Growth",
+     "AAUM": 139576.79
+    },
+    {
+     "Scheme_Name": "Epsilon Manufacturing Fund - Direct Plan - Growth",
+     "AAUM": 196954.73
+    },
+    {
+     "Scheme_Name": "Epsilon MNC Fund - Regular Plan - Growth",
+     "AAUM": 128255.51
+    },
+    {
+     "Scheme_Name": "Epsilon MNC Fund - Direct Plan - Growth",
+     "AAUM": 294621.9
+    },
+    {
+     "Scheme_Name": "Epsilon Transportation & Logistics Fund - Regular Plan - Growth",
+     "AAUM": 227896.16
+    },
+    {
+     "Scheme_Name": "Epsilon Transportation & Logistics Fund - Direct Plan - Growth",
+     "AAUM": 178114.03
+    },
+    {
+     "Scheme_Name": "Zeta Rural Opportunities Fund - Regular Plan - Growth",
+     "AAUM": 35469.88
+    },
+    {
+     "Scheme_Name": "Zeta Rural Opportunities Fund - Direct Plan - Growth",
+     "AAUM": 324205.33
+    },
+    {
+     "Scheme_Name": "Zeta Quant Fund - Regular Plan - Growth",
+     "AAUM": 381707.84
+    },
+    {
+     "Scheme_Name": "Zeta Quant Fund - Direct Plan - Growth",
+     "AAUM": 26728.73
+    }
+   ]
+  }
+ ]
+}

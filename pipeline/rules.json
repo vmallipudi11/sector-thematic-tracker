@@ -1,0 +1,139 @@
+{
+  "_comment": "Sub-category rules, checked top to bottom against the lower-cased scheme name. First match wins. 'category' is used only when AMFI's NAV file groups Sectoral and Thematic together; if AMFI labels the fund Sectoral or Thematic explicitly, that label wins. To force a specific fund, add a row to overrides.csv instead of editing these rules.",
+  "rules": [
+    {
+      "sub": "Banking & Financial Services",
+      "category": "Sectoral",
+      "pattern": "bank|financial serv|\\bfinancial\\b|bfsi|\\bfinance\\b|fin serv"
+    },
+    {
+      "sub": "Pharma & Healthcare",
+      "category": "Sectoral",
+      "pattern": "pharma|health|hospital|medic"
+    },
+    {
+      "sub": "Technology",
+      "category": "Sectoral",
+      "pattern": "technolog|\\btech\\b|teck|digital|\\bit\\b|information tech"
+    },
+    {
+      "sub": "FMCG",
+      "category": "Sectoral",
+      "pattern": "fmcg"
+    },
+    {
+      "sub": "Auto",
+      "category": "Sectoral",
+      "pattern": "\\bauto\\b|automotive"
+    },
+    {
+      "sub": "Infrastructure",
+      "category": "Thematic",
+      "pattern": "infra"
+    },
+    {
+      "sub": "Energy & Power",
+      "category": "Sectoral",
+      "pattern": "energy|\\bpower\\b|\\boil\\b"
+    },
+    {
+      "sub": "Realty",
+      "category": "Sectoral",
+      "pattern": "realty|real estate"
+    },
+    {
+      "sub": "PSU",
+      "category": "Thematic",
+      "pattern": "\\bpsu\\b|public sector"
+    },
+    {
+      "sub": "Consumption",
+      "category": "Thematic",
+      "pattern": "consum|consumer|rural|bharat|india shining"
+    },
+    {
+      "sub": "Manufacturing",
+      "category": "Thematic",
+      "pattern": "manufactur|make in india|capital goods|industrial"
+    },
+    {
+      "sub": "Transport & Logistics",
+      "category": "Thematic",
+      "pattern": "transport|logistic|mobility|\\bev\\b|electric vehicle"
+    },
+    {
+      "sub": "Defence",
+      "category": "Thematic",
+      "pattern": "defen[cs]e"
+    },
+    {
+      "sub": "MNC",
+      "category": "Thematic",
+      "pattern": "\\bmnc\\b|multinational"
+    },
+    {
+      "sub": "ESG",
+      "category": "Thematic",
+      "pattern": "\\besg\\b|sustainab|responsible|climate"
+    },
+    {
+      "sub": "Ethical / Shariah",
+      "category": "Thematic",
+      "pattern": "ethical|shariah|shariyah"
+    },
+    {
+      "sub": "Business Cycle",
+      "category": "Thematic",
+      "pattern": "business cycle|cyclical"
+    },
+    {
+      "sub": "Quant",
+      "category": "Thematic",
+      "pattern": "\\bquant\\b|quantamental|quantitative"
+    },
+    {
+      "sub": "Momentum",
+      "category": "Thematic",
+      "pattern": "momentum"
+    },
+    {
+      "sub": "Innovation & New Age",
+      "category": "Thematic",
+      "pattern": "innovat|new age|emerging business|new economy|disrupt"
+    },
+    {
+      "sub": "Commodities",
+      "category": "Thematic",
+      "pattern": "commodit|metal|resources|natural res|comma"
+    },
+    {
+      "sub": "Services",
+      "category": "Thematic",
+      "pattern": "services"
+    },
+    {
+      "sub": "Business Groups & Conglomerates",
+      "category": "Thematic",
+      "pattern": "conglomerate|business group|business house|\\bgroup\\b"
+    },
+    {
+      "sub": "Special Situations",
+      "category": "Thematic",
+      "pattern": "special situation|special opportunit|\\bevent"
+    },
+    {
+      "sub": "Dividend & Value Themes",
+      "category": "Thematic",
+      "pattern": "dividend|value|contra"
+    },
+    {
+      "sub": "International / Global",
+      "category": "Thematic",
+      "pattern": "international|global|overseas|world|\\bus\\b|nasdaq|asia|china|japan|europe"
+    }
+  ],
+  "fallback": {
+    "sub": "Other Themes",
+    "category": "Thematic"
+  }
+}

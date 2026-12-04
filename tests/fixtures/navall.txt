@@ -1,0 +1,76 @@
+Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+
+Open Ended Schemes(Equity Scheme - Large Cap Fund)
+
+Alpha Mutual Fund
+
+800001;INF000X01;-;Alpha Large Cap Fund - Regular Plan - Growth;Regular;Growth;100.0;03-Dec-2026
+
+Open Ended Schemes(Equity Scheme - Sectoral/ Thematic)
+
+Alpha Mutual Fund
+
+900001;INF900001R1;-;Alpha Banking & Financial Services Fund - Regular Plan - Growth;Regular;Growth;30.5775;03-Dec-2026
+950001;INF900001D1;-;Alpha Banking & Financial Services Fund - Direct Plan - Growth;Direct;Growth;32.1064;03-Dec-2026
+960001;INF900001R2;INF900001R3;Alpha Banking & Financial Services Fund - Regular Plan - IDCW;Regular;IDCW;24.4620;03-Dec-2026
+900004;INF900004R1;-;Alpha Technology Fund - Regular Plan - Growth;Regular;Growth;32.7684;03-Dec-2026
+950004;INF900004D1;-;Alpha Technology Fund - Direct Plan - Growth;Direct;Growth;34.4068;03-Dec-2026
+960004;INF900004R2;INF900004R3;Alpha Technology Fund - Regular Plan - IDCW;Regular;IDCW;26.2147;03-Dec-2026
+900009;INF900009R1;-;Alpha India Consumption Fund - Regular Plan - Growth;Regular;Growth;60.8059;03-Dec-2026
+950009;INF900009D1;-;Alpha India Consumption Fund - Direct Plan - Growth;Direct;Growth;63.8462;03-Dec-2026
+960009;INF900009R2;INF900009R3;Alpha India Consumption Fund - Regular Plan - IDCW;Regular;IDCW;48.6447;03-Dec-2026
+900016;INF900016R1;-;Alpha Special Situations Fund - Regular Plan - Growth;Regular;Growth;41.1460;03-Dec-2026
+950016;INF900016D1;-;Alpha Special Situations Fund - Direct Plan - Growth;Direct;Growth;43.2033;03-Dec-2026
+960016;INF900016R2;INF900016R3;Alpha Special Situations Fund - Regular Plan - IDCW;Regular;IDCW;32.9168;03-Dec-2026
+Beta Mutual Fund
+
+900002;INF900002R1;-;Beta Banking and PSU Equity Fund - Regular Plan - Growth;Regular;Growth;37.0323;03-Dec-2026
+950002;INF900002D1;-;Beta Banking and PSU Equity Fund - Direct Plan - Growth;Direct;Growth;38.8839;03-Dec-2026
+960002;INF900002R2;INF900002R3;Beta Banking and PSU Equity Fund - Regular Plan - IDCW;Regular;IDCW;29.6258;03-Dec-2026
+900006;INF900006R1;-;Beta Infrastructure Fund - Regular Plan - Growth;Regular;Growth;100.0449;03-Dec-2026
+950006;INF900006D1;-;Beta Infrastructure Fund - Direct Plan - Growth;Direct;Growth;105.0471;03-Dec-2026
+960006;INF900006R2;INF900006R3;Beta Infrastructure Fund - Regular Plan - IDCW;Regular;IDCW;80.0359;03-Dec-2026
+900012;INF900012R1;-;Beta ESG Integration Strategy Fund - Regular Plan - Growth;Regular;Growth;43.8682;03-Dec-2026
+950012;INF900012D1;-;Beta ESG Integration Strategy Fund - Direct Plan - Growth;Direct;Growth;46.0616;03-Dec-2026
+960012;INF900012R2;INF900012R3;Beta ESG Integration Strategy Fund - Regular Plan - IDCW;Regular;IDCW;35.0946;03-Dec-2026
+Gamma Mutual Fund
+
+900003;INF900003R1;-;Gamma Pharma & Healthcare Fund - Regular Plan - Growth;Regular;Growth;44.6440;03-Dec-2026
+950003;INF900003D1;-;Gamma Pharma & Healthcare Fund - Direct Plan - Growth;Direct;Growth;46.8762;03-Dec-2026
+960003;INF900003R2;INF900003R3;Gamma Pharma & Healthcare Fund - Regular Plan - IDCW;Regular;IDCW;35.7152;03-Dec-2026
+900007;INF900007R1;-;Gamma Power & Infra Fund - Regular Plan - Growth;Regular;Growth;15.0731;03-Dec-2026
+950007;INF900007D1;-;Gamma Power & Infra Fund - Direct Plan - Growth;Direct;Growth;15.8268;03-Dec-2026
+960007;INF900007R2;INF900007R3;Gamma Power & Infra Fund - Regular Plan - IDCW;Regular;IDCW;12.0585;03-Dec-2026
+900013;INF900013R1;-;Gamma Business Cycle Fund - Regular Plan - Growth;Regular;Growth;7.1392;03-Dec-2026
+950013;INF900013D1;-;Gamma Business Cycle Fund - Direct Plan - Growth;Direct;Growth;7.4962;03-Dec-2026
+960013;INF900013R2;INF900013R3;Gamma Business Cycle Fund - Regular Plan - IDCW;Regular;IDCW;5.7114;03-Dec-2026
+Delta Mutual Fund
+
+900005;INF900005R1;-;Delta Digital India Fund - Regular Plan - Growth;Regular;Growth;12.7358;03-Dec-2026
+950005;INF900005D1;-;Delta Digital India Fund - Direct Plan - Growth;Direct;Growth;13.3726;03-Dec-2026
+960005;INF900005R2;INF900005R3;Delta Digital India Fund - Regular Plan - IDCW;Regular;IDCW;10.1886;03-Dec-2026
+900008;INF900008R1;-;Delta PSU Equity Fund - Regular Plan - Growth;Regular;Growth;11.7283;03-Dec-2026
+950008;INF900008D1;-;Delta PSU Equity Fund - Direct Plan - Growth;Direct;Growth;12.3147;03-Dec-2026
+960008;INF900008R2;INF900008R3;Delta PSU Equity Fund - Regular Plan - IDCW;Regular;IDCW;9.3826;03-Dec-2026
+900014;INF900014R1;-;Delta Innovation Fund - Regular Plan - Growth;Regular;Growth;10.2724;03-Dec-2026
+950014;INF900014D1;-;Delta Innovation Fund - Direct Plan - Growth;Direct;Growth;10.7860;03-Dec-2026
+960014;INF900014R2;INF900014R3;Delta Innovation Fund - Regular Plan - IDCW;Regular;IDCW;8.2179;03-Dec-2026
+Epsilon Mutual Fund
+
+900010;INF900010R1;-;Epsilon Manufacturing Fund - Regular Plan - Growth;Regular;Growth;11.9556;03-Dec-2026
+950010;INF900010D1;-;Epsilon Manufacturing Fund - Direct Plan - Growth;Direct;Growth;12.5534;03-Dec-2026
+960010;INF900010R2;INF900010R3;Epsilon Manufacturing Fund - Regular Plan - IDCW;Regular;IDCW;9.5645;03-Dec-2026
+900011;INF900011R1;-;Epsilon MNC Fund - Regular Plan - Growth;Regular;Growth;12.3256;03-Dec-2026
+950011;INF900011D1;-;Epsilon MNC Fund - Direct Plan - Growth;Direct;Growth;12.9419;03-Dec-2026
+960011;INF900011R2;INF900011R3;Epsilon MNC Fund - Regular Plan - IDCW;Regular;IDCW;9.8605;03-Dec-2026
+900015;INF900015R1;-;Epsilon Transportation & Logistics Fund - Regular Plan - Growth;Regular;Growth;9.3822;03-Dec-2026
+950015;INF900015D1;-;Epsilon Transportation & Logistics Fund - Direct Plan - Growth;Direct;Growth;9.8513;03-Dec-2026
+960015;INF900015R2;INF900015R3;Epsilon Transportation & Logistics Fund - Regular Plan - IDCW;Regular;IDCW;7.5058;03-Dec-2026
+Zeta Mutual Fund
+
+900017;INF900017R1;-;Zeta Rural Opportunities Fund - Regular Plan - Growth;Regular;Growth;10.2701;03-Dec-2026
+950017;INF900017D1;-;Zeta Rural Opportunities Fund - Direct Plan - Growth;Direct;Growth;10.7836;03-Dec-2026
+960017;INF900017R2;INF900017R3;Zeta Rural Opportunities Fund - Regular Plan - IDCW;Regular;IDCW;8.2161;03-Dec-2026
+900018;INF900018R1;-;Zeta Quant Fund - Regular Plan - Growth;Regular;Growth;86.9399;03-Dec-2026
+950018;INF900018D1;-;Zeta Quant Fund - Direct Plan - Growth;Direct;Growth;91.2869;03-Dec-2026
+960018;INF900018R2;INF900018R3;Zeta Quant Fund - Regular Plan - IDCW;Regular;IDCW;69.5519;03-Dec-2026

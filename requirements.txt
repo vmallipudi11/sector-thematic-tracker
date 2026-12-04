@@ -1,0 +1,2 @@
+requests>=2.31
+amfipy==0.3.0

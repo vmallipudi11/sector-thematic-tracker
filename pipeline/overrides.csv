@@ -1,0 +1,5 @@
+# Force a fund's category / sub-category when the name rules get it wrong.
+# scheme_code = AMFI scheme code of the Regular-Growth plan (shown on each fund card).
+# category = Sectoral or Thematic. Delete the example row below or replace it.
+scheme_code,category,sub_category,note
+000000,Thematic,Infrastructure,example row - replace with a real code

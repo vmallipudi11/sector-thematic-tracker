@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sectoral &amp; Thematic Fund Tracker</title>
+<style>
+  :root {
+    --page: #f6f5f1; --surface: #ffffff; --ink: #191919; --ink2: #666666; --line: #e4e2dc;
+    --ring: rgba(11,11,11,0.10); --accent: #1b2a4a;
+    --b1: #84b9f3; --b2: #4a93e6; --b3: #1c63b8;
+    --r1: #f29595; --r2: #de5a5a; --r3: #b52d2e;
+    --mid: #ececec; --na: #f3f3f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --line: #303030;
+            --ring: rgba(255,255,255,0.10); --accent: #c9d6ee; --mid: #383838; --na: #222222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  header { padding: 22px 28px 10px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; color: var(--accent); }
+  .sub { color: var(--ink2); margin-top: 4px; font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 10px 28px 6px; }
+  .ctl { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 12px; font: inherit; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  select, input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+         background: var(--surface); color: var(--ink); }
+  input[type=search] { width: 220px; }
+  .crumbs { padding: 10px 28px 0; font-size: 15px; }
+  .crumbs a { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs span.sep { color: var(--ink2); margin: 0 8px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 28px 4px; font-size: 12px; color: var(--ink2); }
+  .legend .sw { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+  .legend i { width: 18px; height: 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--ring); }
+  main { padding: 12px 28px 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .grid.top { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  .tile { position: relative; border-radius: 10px; padding: 14px 14px 12px; min-height: 196px; cursor: pointer;
+          box-shadow: inset 0 0 0 1px var(--ring); display: flex; flex-direction: column; gap: 6px;
+          transition: transform .08s ease, box-shadow .08s ease; }
+  .tile:hover, .tile:focus-visible { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--ring), 0 4px 14px rgba(0,0,0,.12); outline: none; }
+  .tile.fund { cursor: default; min-height: 232px; }
+  .tile.na { background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(128,128,128,.12) 6px 7px); }
+  .t-name { font-weight: 650; font-size: 15px; line-height: 1.25; }
+  .grid.top .t-name { font-size: 20px; }
+  .t-meta { font-size: 12px; opacity: .82; }
+  .t-big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .t-big small { font-size: 12px; font-weight: 500; opacity: .8; letter-spacing: 0; margin-left: 4px; }
+  .rets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: auto; font-size: 11.5px;
+          font-variant-numeric: tabular-nums; background: rgba(255,255,255,.55); border-radius: 6px; padding: 5px 4px; color: #191919; }
+  .rets div { text-align: center; }
+  .rets .h { opacity: .6; font-size: 10.5px; }
+  .rets .sel { font-weight: 700; }
+  .neg { color: #9a1f20; }
+  .bench { font-size: 11.5px; opacity: .85; }
+  .code { position: absolute; top: 10px; right: 12px; font-size: 10.5px; opacity: .6; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden;
+          box-shadow: inset 0 0 0 1px var(--ring); font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; white-space: normal; }
+  th { color: var(--ink2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+  td .chip { display: inline-block; min-width: 54px; padding: 1px 6px; border-radius: 4px; }
+  .status { padding: 0 28px 30px; font-size: 12px; color: var(--ink2); }
+  .warn { margin: 8px 28px 0; padding: 8px 12px; border-radius: 8px; background: #fff4d6; color: #5a4300; font-size: 13px; }
+  .empty { padding: 40px; text-align: center; color: var(--ink2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sectoral &amp; Thematic Fund Tracker</h1>
+  <div class="sub" id="sub">Loading AMFI data…</div>
+</header>
+<div id="warn"></div>
+<div class="bar">
+  <div class="ctl">Colour by excess return over benchmark
+    <div class="seg" id="periodSeg" role="group" aria-label="Excess return period"></div>
+  </div>
+  <div class="ctl">Sort
+    <select id="sort">
+      <option value="excess">Excess return (high → low)</option>
+      <option value="ret">Return, selected period</option>
+      <option value="aum">AUM</option>
+      <option value="name">Name</option>
+      <option value="count">Number of funds</option>
+    </select>
+  </div>
+  <div class="ctl">View
+    <div class="seg" id="viewSeg" role="group" aria-label="View">
+      <button data-v="grid" aria-pressed="true">Tiles</button><button data-v="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="ctl"><input type="search" id="q" placeholder="Search any fund or AMC…" aria-label="Search funds"></div>
+</div>
+<nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+<div class="legend" id="legend"></div>
+<main id="main"></main>
+<div class="status" id="status"></div>
+
+<script>
+(() => {
+const ST = { data: null, path: [], period: "1Y", sort: "excess", view: "grid", q: "" };
+const BINS = [  // excess return in percentage points (pp)
+  { lo: 10,  c: "--b3", ink: "#ffffff", label: "≥ +10" },
+  { lo: 5,   c: "--b2", ink: "#0b0b0b", label: "+5 to +10" },
+  { lo: 2,   c: "--b1", ink: "#0b0b0b", label: "+2 to +5" },
+  { lo: -2,  c: "--mid", ink: null,     label: "−2 to +2" },
+  { lo: -5,  c: "--r1", ink: "#0b0b0b", label: "−5 to −2" },
+  { lo: -10, c: "--r2", ink: "#0b0b0b", label: "−10 to −5" },
+  { lo: -Infinity, c: "--r3", ink: "#ffffff", label: "≤ −10" },
+];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function fillFor(x) {
+  if (x == null || Number.isNaN(x)) return { bg: "var(--na)", ink: "var(--ink)", na: true };
+  const b = BINS.find(b => x >= b.lo);
+  return { bg: `var(${b.c})`, ink: b.ink || "var(--ink)", na: false };
+}
+const fmt = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : "") + x.toFixed(d);
+const pct = x => x == null ? "–" : (x > 0 ? "+" : "") + x.toFixed(1) + "%";
+const cr = x => x == null ? "AUM n/a" : "₹" + Math.round(x).toLocaleString("en-IN") + " cr";
+const short = n => n.replace(/\s*[-–]\s*(regular|reg\.?)\b.*$/i, "").replace(/\s*\(\s*(g|growth)\s*\)\s*$/i, "").trim();
+const median = a => { const v = a.filter(x => x != null).sort((p, q) => p - q); if (!v.length) return null;
+  const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function groupStats(funds) {
+  const P = ST.data.periods;
+  const ex = funds.map(f => f.excess?.[ST.period]);
+  const withEx = ex.filter(x => x != null);
+  return {
+    n: funds.length,
+    medEx: median(ex), nEx: withEx.length, beat: withEx.filter(x => x > 0).length,
+    medRet: Object.fromEntries(P.map(p => [p, median(funds.map(f => f.returns?.[p]))])),
+    aum: funds.reduce((s, f) => s + (f.aum_cr || 0), 0),
+  };
+}
+
+function retStrip(r) {
+  const P = ST.data.periods;
+  return `<div class="rets">${P.map(p => `<div class="h">${p}</div>`).join("")}${
+    P.map(p => `<div class="${p === ST.period ? "sel" : ""} ${r?.[p] < 0 ? "neg" : ""}">${r?.[p] == null ? "–" : r[p].toFixed(1)}</div>`).join("")}</div>`;
+}
+
+function groupTile(name, funds, top) {
+  const s = groupStats(funds), f = fillFor(s.medEx);
+  return `<div class="tile ${f.na ? "na" : ""}" tabindex="0" role="button" data-go="${esc(name)}"
+    style="background:${f.bg};color:${f.ink}" aria-label="${esc(name)}, ${s.n} funds">
+    <div class="t-name">${esc(name)}</div>
+    <div class="t-meta">${s.n} fund${s.n === 1 ? "" : "s"} · ${s.aum ? cr(s.aum) + " AAUM" : "AUM n/a"}</div>
+    <div class="t-big">${s.medEx == null ? "n/a" : fmt(s.medEx) + " pp"}<small>median excess, ${ST.period}</small></div>
+    <div class="t-meta">${s.nEx ? `${s.beat} of ${s.nEx} beat their benchmark` : "No benchmark data for this period"}</div>
+    <div class="t-meta" style="opacity:.7">Median returns (%)</div>
+    ${retStrip(s.medRet)}
+  </div>`;
+}
+
+function fundTile(fu) {
+  const x = fu.excess?.[ST.period], f = fillFor(x), b = fu.bench?.[ST.period];
+  return `<div class="tile fund ${f.na ? "na" : ""}" style="background:${f.bg};color:${f.ink}">
+    <div class="code">${esc(fu.code)}</div>
+    <div class="t-name" style="padding-right:46px">${esc(short(fu.name))}</div>
+    <div class="t-meta">${esc(fu.amc.replace(/ Mutual Fund$/i, ""))} · ${cr(fu.aum_cr)}${ST.q ? " · " + esc(fu.subcategory) : ""}</div>
+    <div class="t-big">${x == null ? "n/a" : fmt(x) + " pp"}<small>vs benchmark, ${ST.period}</small></div>
+    <div class="bench">${esc(fu.bench_name || "Benchmark")}: ${b == null ? "n/a" : pct(b)} (${ST.period}${ST.period === "1Y" ? "" : " CAGR"})${fu.stale ? " · ⚠ NAV stale" : ""}</div>
+    <div class="t-meta" style="opacity:.7">Fund returns (%), ≤6M absolute, ≥1Y CAGR</div>
+    ${retStrip(fu.returns)}
+  </div>`;
+}
+
+function sortFunds(list) {
+  const k = ST.sort, p = ST.period, v = f =>
+    k === "excess" ? f.excess?.[p] : k === "ret" ? f.returns?.[p] : k === "aum" ? f.aum_cr : null;
+  if (k === "name" || k === "count") return list.sort((a, b) => a.name.localeCompare(b.name));
+  return list.sort((a, b) => (v(b) ?? -1e9) - (v(a) ?? -1e9));
+}
+function sortGroups(entries) {
+  const k = ST.sort, p = ST.period;
+  const val = ([, fs]) => { const s = groupStats(fs);
+    return k === "excess" ? s.medEx : k === "ret" ? s.medRet[p] : k === "aum" ? s.aum : k === "count" ? s.n : null; };
+  if (k === "name") return entries.sort((a, b) => a[0].localeCompare(b[0]));
+  return entries.sort((a, b) => (val(b) ?? -1e9) - (val(a) ?? -1e9));
+}
+
+function currentFunds() {
+  let fs = ST.data.funds;
+  if (ST.q) {
+    const q = ST.q.toLowerCase();
+    return fs.filter(f => (f.name + " " + f.amc + " " + f.subcategory + " " + (f.bench_name || "")).toLowerCase().includes(q));
+  }
+  if (ST.path[0]) fs = fs.filter(f => f.category === ST.path[0]);
+  if (ST.path[1]) fs = fs.filter(f => f.subcategory === ST.path[1]);
+  return fs;
+}
+
+function render() {
+  const D = ST.data, main = document.getElementById("main"), level = ST.q ? 2 : ST.path.length;
+  // breadcrumb
+  const parts = [`<a data-crumb="0">All funds</a>`];
+  ST.path.forEach((p, i) => parts.push(i === ST.path.length - 1 && !ST.q ? `<strong>${esc(p)}</strong>` : `<a data-crumb="${i + 1}">${esc(p)}</a>`));
+  if (ST.q) parts.push(`<strong>Search: “${esc(ST.q)}”</strong>`);
+  document.getElementById("crumbs").innerHTML = parts.join(`<span class="sep">›</span>`);
+
+  const fs = currentFunds();
+  if (!fs.length) { main.innerHTML = `<div class="empty">No funds match.</div>`; return; }
+  if (ST.view === "table") { main.innerHTML = table(sortFunds([...fs])); return; }
+  if (level === 0 || level === 1) {
+    const key = level === 0 ? "category" : "subcategory", groups = {};
+    fs.forEach(f => (groups[f[key]] ||= []).push(f));
+    main.innerHTML = `<div class="grid ${level === 0 ? "top" : ""}">${
+      sortGroups(Object.entries(groups)).map(([n, g]) => groupTile(n, g, level === 0)).join("")}</div>`;
+  } else {
+    main.innerHTML = `<div class="grid">${sortFunds([...fs]).map(fundTile).join("")}</div>`;
+  }
+}
+
+function table(fs) {
+  const P = ST.data.periods, B = ST.data.bench_periods;
+  const head = `<tr><th>Fund</th><th>Sub-category</th><th>AAUM (₹ cr)</th>${P.map(p => `<th>${p} %</th>`).join("")}${
+    B.map(p => `<th>Excess ${p} (pp)</th>`).join("")}<th style="text-align:left">Benchmark</th></tr>`;
+  const rows = fs.map(f => `<tr><td>${esc(short(f.name))}<div style="color:var(--ink2);font-size:11.5px">${esc(f.amc)} · ${esc(f.code)}</div></td>
+    <td>${esc(f.category)} › ${esc(f.subcategory)}</td><td>${f.aum_cr == null ? "–" : Math.round(f.aum_cr).toLocaleString("en-IN")}</td>
+    ${P.map(p => `<td class="${f.returns?.[p] < 0 ? "neg" : ""}">${f.returns?.[p] == null ? "–" : f.returns[p].toFixed(1)}</td>`).join("")}
+    ${B.map(p => { const c = fillFor(f.excess?.[p]); return `<td><span class="chip" style="background:${c.bg};color:${c.ink}">${fmt(f.excess?.[p])}</span></td>`; }).join("")}
+    <td style="text-align:left">${esc(f.bench_name || "–")}</td></tr>`).join("");
+  return `<div style="overflow:auto"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function legend() {
+  document.getElementById("legend").innerHTML = `<span>Excess return vs fund's own benchmark (${ST.period}, percentage points):</span>` +
+    [...BINS].reverse().map(b => `<span class="sw"><i style="background:var(${b.c})"></i>${b.label}</span>`).join("") +
+    `<span class="sw"><i style="background:var(--na);background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(128,128,128,.35) 3px 4px)"></i>No data (fund too young or benchmark not published)</span>`;
+}
+
+function wire() {
+  const seg = document.getElementById("periodSeg");
+  seg.innerHTML = ST.data.bench_periods.map(p => `<button data-p="${p}" aria-pressed="${p === ST.period}">${p}</button>`).join("");
+  seg.onclick = e => { const p = e.target.dataset.p; if (!p) return; ST.period = p;
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); legend(); render(); };
+  const vs = document.getElementById("viewSeg");
+  vs.onclick = e => { const v = e.target.dataset.v; if (!v) return; ST.view = v;
+    vs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); render(); };
+  document.getElementById("sort").onchange = e => { ST.sort = e.target.value; render(); };
+  document.getElementById("q").oninput = e => { ST.q = e.target.value.trim(); render(); };
+  const go = el => { if (!el) return; if (ST.path.length < 2) { ST.path.push(el.dataset.go); render(); window.scrollTo({ top: 0 }); } };
+  document.getElementById("main").onclick = e => go(e.target.closest("[data-go]"));
+  document.getElementById("main").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e.target.closest("[data-go]")); } };
+  document.getElementById("crumbs").onclick = e => { const c = e.target.dataset.crumb; if (c == null) return;
+    ST.path = ST.path.slice(0, +c); ST.q = ""; document.getElementById("q").value = ""; render(); };
+  window.addEventListener("keydown", e => { if (e.key === "Backspace" && document.activeElement.tagName !== "INPUT" && ST.path.length) { ST.path.pop(); render(); } });
+}
+
+function header() {
+  const D = ST.data, d = s => s ? new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "–";
+  document.getElementById("sub").textContent =
+    `${D.funds.length} open-ended Sectoral & Thematic funds · Regular plan, Growth option · NAV as of ${d(D.nav_date)} · AAUM: ${D.aum_period || "n/a"} (quarterly)`;
+  if (D.sample) document.getElementById("warn").innerHTML =
+    `<div class="warn"><b>Sample data, not real funds.</b> Run the “Daily AMFI refresh” workflow once to load live AMFI data.</div>`;
+  const bad = Object.entries(D.status).filter(([, v]) => String(v).startsWith("failed"));
+  if (bad.length) document.getElementById("warn").innerHTML +=
+    `<div class="warn">Some data could not be refreshed today: ${bad.map(([k, v]) => `<b>${esc(k)}</b> (${esc(v)})`).join("; ")}. Returns are still current; those fields show “n/a”.</div>`;
+  document.getElementById("status").innerHTML =
+    `Updated ${new Date(D.generated_at).toLocaleString("en-IN")} · Sources: AMFI NAV file, AMFI Fund Performance (benchmark returns), AMFI Average AUM, NAV history via mfapi.in. ` +
+    `Excess return = fund's Regular-plan return − its benchmark return (AMFI publishes benchmark returns for 1Y, 3Y, 5Y only). ` +
+    `Sub-categories are assigned by name rules (edit pipeline/rules.json or overrides.csv). Status: ${Object.entries(D.status).map(([k, v]) => esc(k) + " " + esc(v)).join(" · ")}`;
+}
+
+async function load() {
+  try {
+    ST.data = window.__DATA__ || await (await fetch("data.json", { cache: "no-store" })).json();
+  } catch (e) {
+    document.getElementById("sub").textContent = "Could not load data.json — the daily update may not have run yet.";
+    return;
+  }
+  header(); wire(); legend(); render();
+}
+load();
+})();
+</script>
+</body>
+</html>
