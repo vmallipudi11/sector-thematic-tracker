@@ -155,12 +155,12 @@
   "dailyAUM": 1809.4418,
   "preMonthAUM": null,
   "preMonthAvgAUM": null,
-  "ir1YrRegular": 0.81315476114649,
-  "ir1YrDirect": 1.00459065043334,
-  "ir3YrRegular": 0.2118726032886636,
-  "ir3YrDirect": 0.4878266320510872,
-  "ir5YrRegular": -0.1718801487354958,
-  "ir5YrDirect": 0.1691023051799229,
+  "ir1YrRegular": 0.8131546335417457,
+  "ir1YrDirect": 1.004590484224983,
+  "ir3YrRegular": 0.2118725828170218,
+  "ir3YrDirect": 0.4878265840583599,
+  "ir5YrRegular": -0.1718801397567108,
+  "ir5YrDirect": 0.1691022931517071,
   "ir10YrRegular": null,
   "ir10YrDirect": null
  }
